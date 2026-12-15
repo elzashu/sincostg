@@ -25,6 +25,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--hi);outline-of
 .mode b{display:block;font-size:18px}.mode span{color:var(--mut);font-size:15px}
 .mode:hover{border-color:var(--acc)}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin:12px 0}
+.hello{display:flex;gap:12px;align-items:center;background:var(--hi);color:#14213d;border-radius:14px;padding:12px 16px;font-weight:600}.hello span{font-size:36px;line-height:1}
 .streak{display:flex;gap:6px;align-items:center;margin:6px 0 0}
 .dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--acc)}.dot.on{background:var(--hi);border-color:var(--hi)}
 .top{display:flex;justify-content:space-between;align-items:center;color:var(--mut)}
@@ -74,7 +75,8 @@ let mode,n,res,cur,last,t0,done,tm,confirmReset=false;
 function home(){
   clearInterval(tm);const s=streak();
   const weak=Object.keys(S.q).filter(k=>wt(k)>1).sort((a,b)=>wt(b)-wt(a)).slice(0,3);
-  app.innerHTML=`<h1>sin, cos, tg, ctg для 30°, 45°, 60°</h1>
+  app.innerHTML=`<div class="hello"><span aria-hidden="true">🐱</span><div>Привет! Котики — самые быстрые и умные. Докажи это :)</div></div>
+  <h1>sin, cos, tg, ctg для 30°, 45°, 60°</h1>
   <p>Цель: ${N} вопросов подряд без ошибок и без пауз дольше 2 секунд, три дня подряд.</p>
   <div class="card"><b>Дней подряд с автоматом: ${Math.min(s,GOAL)} из ${GOAL}</b>
   <div class="streak">${Array.from({length:GOAL},(_,i)=>`<span class="dot ${i<s?'on':''}"></span>`).join('')}</div>
@@ -122,7 +124,7 @@ function fin(){
   if(auto&&!S.days.includes(dstr(new Date())))S.days.push(dstr(new Date()));
   save();
   const weak=[...new Set(res.filter(r=>!r.ok||r.dt>SLOW).map(r=>r.k))];
-  app.innerHTML=`<h1>${auto?'Автомат':err?'Есть над чем поработать':'Верно, но медленно'}</h1>
+  app.innerHTML=`<h1>${auto?'Автомат! Мяу 🐱':err?'Есть над чем поработать':'Верно, но медленно'}</h1>
   <p class="verdict">${auto?`Засчитано. Дней подряд: ${Math.min(streak(),GOAL)} из ${GOAL}.`:'Для зачёта нужен круг без ошибок и без пауз дольше 2 секунд.'}</p>
   <div class="card stats"><div><b>${err}</b>ошибок</div><div><b>${slow}</b>медленных</div><div><b>${avg} с</b>в среднем</div></div>
   ${weak.length?`<div class="card"><b>Повтори:</b> ${weak.map(lab).join('; ')}</div>`:''}
