@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Тренажёр: sin, cos, tg</title>
-<meta name="claude:search" content="Тренажёр для школьника по геометрии 8 класса: значения синуса, косинуса и тангенса для углов 30, 45 и 60 градусов. Вопросы вразброс с таймером, обратные вопросы про угол, заполнение таблицы на время, упор на слабые места. Похож на карточки для заучивания тригонометрической таблицы.">
+<title>Тренажёр: sin, cos, tg, ctg</title>
+<meta name="claude:search" content="Тренажёр для школьника по геометрии 8 класса: значения синуса, косинуса, тангенса и котангенса для углов 30, 45 и 60 градусов. Вопросы вразброс с таймером, обратные вопросы про угол, заполнение таблицы на время, упор на слабые места. Похож на карточки для заучивания тригонометрической таблицы.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap" rel="stylesheet">
@@ -55,8 +55,8 @@ details{margin:12px 0}summary{cursor:pointer;color:var(--acc);font-weight:600}
 <body>
 <div id="app"></div>
 <script>
-const A=[30,45,60],F=['sin','cos','tg'],N=15,SLOW=2000,GOAL=3;
-const T={sin:['1/2','√2/2','√3/2'],cos:['√3/2','√2/2','1/2'],tg:['√3/3','1','√3']};
+const A=[30,45,60],F=['sin','cos','tg','ctg'],N=15,SLOW=2000,GOAL=3;
+const T={sin:['1/2','√2/2','√3/2'],cos:['√3/2','√2/2','1/2'],tg:['√3/3','1','√3'],ctg:['√3','1','√3/3']};
 const VALS=['1/2','√2/2','√3/2','√3/3','1','√3'];
 const app=document.getElementById('app');
 const fr=v=>{const p=v.split('/');return p.length==2?`<span class="fr"><i>${p[0]}</i><i>${p[1]}</i></span>`:v};
@@ -74,7 +74,7 @@ let mode,n,res,cur,last,t0,done,tm,confirmReset=false;
 function home(){
   clearInterval(tm);const s=streak();
   const weak=Object.keys(S.q).filter(k=>wt(k)>1).sort((a,b)=>wt(b)-wt(a)).slice(0,3);
-  app.innerHTML=`<h1>sin, cos, tg для 30°, 45°, 60°</h1>
+  app.innerHTML=`<h1>sin, cos, tg, ctg для 30°, 45°, 60°</h1>
   <p>Цель: ${N} вопросов подряд без ошибок и без пауз дольше 2 секунд, три дня подряд.</p>
   <div class="card"><b>Дней подряд с автоматом: ${Math.min(s,GOAL)} из ${GOAL}</b>
   <div class="streak">${Array.from({length:GOAL},(_,i)=>`<span class="dot ${i<s?'on':''}"></span>`).join('')}</div>
@@ -83,8 +83,8 @@ function home(){
   <button class="mode" onclick="start('v')"><b>Значения</b><span>sin 30° = ? Выбрать ответ</span></button>
   <button class="mode" onclick="start('a')"><b>Обратные</b><span>sin α = 1/2, какой угол?</span></button>
   <button class="mode" onclick="start('m')"><b>Вперемешку</b><span>Оба вида вопросов, как на контрольной</span></button>
-  <button class="mode" onclick="table()"><b>Таблица на время</b><span>Заполнить все 9 клеток${S.best?`. Рекорд: ${S.best} с`:''}</span></button></div>
-  <details><summary>Подсказка</summary><div class="card">${F.map(f=>`<div>${row(f)}</div>`).join('')}<p class="sm" style="margin:8px 0 0">Синус растёт, косинус убывает, tg = sin : cos.</p></div></details>
+  <button class="mode" onclick="table()"><b>Таблица на время</b><span>Заполнить все 12 клеток${S.best?`. Рекорд: ${S.best} с`:''}</span></button></div>
+  <details><summary>Подсказка</summary><div class="card">${F.map(f=>`<div>${row(f)}</div>`).join('')}<p class="sm" style="margin:8px 0 0">Синус растёт, косинус убывает, tg = sin : cos, ctg = cos : sin (ряд tg наоборот).</p></div></details>
   <button class="lnk" onclick="reset()">${confirmReset?'Нажми ещё раз, чтобы стереть прогресс':'Стереть прогресс'}</button>`;
 }
 function reset(){if(!confirmReset){confirmReset=true;return home()}S={q:{},days:[],best:null};save();confirmReset=false;home()}
@@ -138,7 +138,7 @@ function table(){
   <table><tr><th></th>${A.map(a=>`<th>${a}°</th>`).join('')}</tr>
   ${F.map(f=>`<tr><th>${f}</th>${A.map(()=>`<td>${sel}</td>`).join('')}</tr>`).join('')}</table>
   <div id="fb"></div><button class="go" onclick="chk()">Проверить</button>
-  <p class="sm" style="margin-top:12px">Время пойдёт с первого выбранного значения. Цель: 30 секунд.</p>`;
+  <p class="sm" style="margin-top:12px">Время пойдёт с первого выбранного значения. Цель: 40 секунд.</p>`;
 }
 function tick(){if(tstart||tfin)return;tstart=performance.now();tm=setInterval(()=>{document.getElementById('tm').textContent=((performance.now()-tstart)/1000).toFixed(1)+' с'},100)}
 function chk(){
@@ -150,7 +150,7 @@ function chk(){
   tfin=true;clearInterval(tm);const t=(performance.now()-tstart)/1000,ts=t.toFixed(1);
   document.getElementById('tm').textContent=ts+' с';
   if(!S.best||t<S.best)S.best=+ts;save();
-  fb.innerHTML=`<div class="card"><b>Готово за ${ts} с.</b> ${t<=30?'Это уровень автомата.':'Цель: 30 секунд. Попробуй ещё раз.'} Рекорд: ${S.best} с.</div><button class="go" onclick="table()">Ещё раз</button>`;
+  fb.innerHTML=`<div class="card"><b>Готово за ${ts} с.</b> ${t<=40?'Это уровень автомата.':'Цель: 40 секунд. Попробуй ещё раз.'} Рекорд: ${S.best} с.</div><button class="go" onclick="table()">Ещё раз</button>`;
 }
 home();
 </script>
