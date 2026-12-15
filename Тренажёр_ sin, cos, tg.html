@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Тренажёр: sin, cos, tg</title>
+<meta name="claude:search" content="Тренажёр для школьника по геометрии 8 класса: значения синуса, косинуса и тангенса для углов 30, 45 и 60 градусов. Вопросы вразброс с таймером, обратные вопросы про угол, заполнение таблицы на время, упор на слабые места. Похож на карточки для заучивания тригонометрической таблицы.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5fb;--fg:#14213d;--mut:#5b6784;--card:#fff;--bd:#d6dded;--acc:#2f5bea;--accfg:#fff;--ok:#1d9a6c;--okbg:#dcf5ea;--bad:#d64550;--badbg:#fde4e6;--hi:#ffc857;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1527;--fg:#e8edfb;--mut:#9aa6c6;--card:#17213a;--bd:#2a3858;--acc:#6f93ff;--accfg:#0e1527;--ok:#4fd1a1;--okbg:#14382e;--bad:#ff7b84;--badbg:#401c22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1527;--fg:#e8edfb;--mut:#9aa6c6;--card:#17213a;--bd:#2a3858;--acc:#6f93ff;--accfg:#0e1527;--ok:#4fd1a1;--okbg:#14382e;--bad:#ff7b84;--badbg:#401c22;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.45 "Golos Text",system-ui,sans-serif}
+#app{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:28px;line-height:1.15;margin:8px 0 4px;font-weight:800}
+p{margin:0 0 12px;color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.modes{display:grid;gap:10px;margin:18px 0}
+.mode{display:block;width:100%;text-align:left;padding:14px 16px;background:var(--card);border:2px solid var(--bd);border-radius:14px}
+.mode b{display:block;font-size:18px}.mode span{color:var(--mut);font-size:15px}
+.mode:hover{border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin:12px 0}
+.streak{display:flex;gap:6px;align-items:center;margin:6px 0 0}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--acc)}.dot.on{background:var(--hi);border-color:var(--hi)}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--mut)}
+.lnk{background:none;border:0;color:var(--acc);padding:8px 0;font-weight:600}
+.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin:4px 0 22px}.bar b{display:block;height:100%;background:var(--acc);transition:width .3s}
+.q{font-size:44px;font-weight:800;text-align:center;margin:26px 0 30px;min-height:90px;display:flex;align-items:center;justify-content:center;gap:.25em;flex-wrap:wrap}
+.opts{display:grid;gap:10px}.opts.v{grid-template-columns:repeat(3,1fr)}.opts.a{grid-template-columns:repeat(3,1fr)}
+.opt{min-height:68px;font-size:24px;font-weight:600;background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:8px}
+.opt:hover{border-color:var(--acc)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05}
+.fr i{font-style:normal;padding:0 .15em}.fr i:first-child{border-bottom:.08em solid currentColor}
+.go{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:var(--acc);color:var(--accfg);font-weight:800;font-size:18px}
+#fb{margin-top:16px}#fb .card{border-color:var(--bad)}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{padding:8px 4px;text-align:center;border-bottom:1px solid var(--bd)}th{color:var(--mut);font-weight:600}
+td select{font:inherit;width:100%;padding:8px 2px;background:var(--card);color:var(--fg);border:2px solid var(--bd);border-radius:10px}
+td select.ok{border-color:var(--ok);background:var(--okbg)}td select.bad{border-color:var(--bad);background:var(--badbg)}
+.timer{font-size:36px;font-weight:800;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.stats b{display:block;font-size:28px}
+.verdict{font-size:20px;font-weight:800}
+details{margin:12px 0}summary{cursor:pointer;color:var(--acc);font-weight:600}
+.sm{font-size:14px;color:var(--mut)}
+@media(max-width:380px){.q{font-size:36px}.opt{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.bar b{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const A=[30,45,60],F=['sin','cos','tg'],N=15,SLOW=2000,GOAL=3;
+const T={sin:['1/2','√2/2','√3/2'],cos:['√3/2','√2/2','1/2'],tg:['√3/3','1','√3']};
+const VALS=['1/2','√2/2','√3/2','√3/3','1','√3'];
+const app=document.getElementById('app');
+const fr=v=>{const p=v.split('/');return p.length==2?`<span class="fr"><i>${p[0]}</i><i>${p[1]}</i></span>`:v};
+const row=f=>`${f}: `+A.map((a,i)=>`${a}° → ${T[f][i]}`).join(', ');
+let S={};try{S=JSON.parse(localStorage.getItem('trig-trainer')||'{}')}catch(e){}
+S.q=S.q||{};S.days=S.days||[];S.best=S.best||null;
+const save=()=>{try{localStorage.setItem('trig-trainer',JSON.stringify(S))}catch(e){}};
+const p2=n=>String(n).padStart(2,'0');
+const dstr=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+function streak(){let d=new Date(),c=0;if(!S.days.includes(dstr(d)))d.setDate(d.getDate()-1);while(S.days.includes(dstr(d))){c++;d.setDate(d.getDate()-1)}return c}
+const wt=k=>{const q=S.q[k]||{};return 1+Math.min(q.e||0,5)*2+Math.min(q.s||0,5)};
+function lab(k){const[t,f,a]=k.split('|');return t==='v'?`${f} ${a}°`:`${f} α = ${T[f][A.indexOf(+a)]}`}
+let mode,n,res,cur,last,t0,done,tm,confirmReset=false;
+
+function home(){
+  clearInterval(tm);const s=streak();
+  const weak=Object.keys(S.q).filter(k=>wt(k)>1).sort((a,b)=>wt(b)-wt(a)).slice(0,3);
+  app.innerHTML=`<h1>sin, cos, tg для 30°, 45°, 60°</h1>
+  <p>Цель: ${N} вопросов подряд без ошибок и без пауз дольше 2 секунд, три дня подряд.</p>
+  <div class="card"><b>Дней подряд с автоматом: ${Math.min(s,GOAL)} из ${GOAL}</b>
+  <div class="streak">${Array.from({length:GOAL},(_,i)=>`<span class="dot ${i<s?'on':''}"></span>`).join('')}</div>
+  ${weak.length?`<p class="sm" style="margin:10px 0 0">Чаще всего путается: ${weak.map(lab).join('; ')}</p>`:''}</div>
+  <div class="modes">
+  <button class="mode" onclick="start('v')"><b>Значения</b><span>sin 30° = ? Выбрать ответ</span></button>
+  <button class="mode" onclick="start('a')"><b>Обратные</b><span>sin α = 1/2, какой угол?</span></button>
+  <button class="mode" onclick="start('m')"><b>Вперемешку</b><span>Оба вида вопросов, как на контрольной</span></button>
+  <button class="mode" onclick="table()"><b>Таблица на время</b><span>Заполнить все 9 клеток${S.best?`. Рекорд: ${S.best} с`:''}</span></button></div>
+  <details><summary>Подсказка</summary><div class="card">${F.map(f=>`<div>${row(f)}</div>`).join('')}<p class="sm" style="margin:8px 0 0">Синус растёт, косинус убывает, tg = sin : cos.</p></div></details>
+  <button class="lnk" onclick="reset()">${confirmReset?'Нажми ещё раз, чтобы стереть прогресс':'Стереть прогресс'}</button>`;
+}
+function reset(){if(!confirmReset){confirmReset=true;return home()}S={q:{},days:[],best:null};save();confirmReset=false;home()}
+
+function keys(m){const o=[];for(const f of F)for(const a of A){if(m!=='a')o.push('v|'+f+'|'+a);if(m!=='v')o.push('a|'+f+'|'+a)}return o}
+function pick(){const ks=keys(mode).filter(k=>k!==last),w=ks.map(wt);let r=Math.random()*w.reduce((x,y)=>x+y,0);for(let i=0;i<ks.length;i++){r-=w[i];if(r<=0)return ks[i]}return ks[0]}
+function start(m){mode=m;n=0;res=[];last=null;next()}
+function next(){
+  if(n>=N)return fin();
+  done=false;cur=pick();last=cur;n++;
+  const[t,f,a]=cur.split('|'),val=T[f][A.indexOf(+a)];
+  const q=t==='v'?`${f} ${a}°&nbsp;=&nbsp;?`:`${f}&nbsp;α&nbsp;=&nbsp;${fr(val)},&nbsp;α&nbsp;=&nbsp;?`;
+  const opts=t==='v'?VALS.map(v=>[v,fr(v)]):A.map(x=>[x,x+'°']);
+  cur={k:cur,t,f,a,val,ans:String(t==='v'?val:a)};
+  app.innerHTML=`<div class="top"><button class="lnk" onclick="home()">← Меню</button><span>${n} из ${N}</span></div>
+  <div class="bar"><b style="width:${(n-1)/N*100}%"></b></div>
+  <div class="q" aria-live="polite">${q}</div>
+  <div class="opts ${t}">${opts.map(([v,h])=>`<button class="opt" data-v="${v}" onclick="ans(this)">${h}</button>`).join('')}</div><div id="fb"></div>`;
+  t0=performance.now();
+}
+function ans(b){
+  if(done)return;done=true;
+  const dt=performance.now()-t0,ok=b.dataset.v===cur.ans,k=cur.k;
+  const q=S.q[k]=S.q[k]||{e:0,s:0,n:0};q.n++;
+  if(!ok)q.e++;else if(dt>SLOW)q.s++;else{q.e=Math.max(0,q.e-.5);q.s=Math.max(0,q.s-.5)}
+  res.push({ok,dt,k});save();
+  document.querySelectorAll('.opt').forEach(o=>{if(o.dataset.v===cur.ans)o.classList.add('ok')});
+  if(ok)return setTimeout(next,450);
+  b.classList.add('bad');
+  document.getElementById('fb').innerHTML=`<div class="card"><b>Правильно: ${cur.t==='v'?`${cur.f} ${cur.a}° = ${fr(cur.val)}`:`α = ${cur.a}°`}</b><p class="sm" style="margin:6px 0 0">${row(cur.f)}</p></div><button class="go" onclick="next()">Дальше</button>`;
+}
+function fin(){
+  const err=res.filter(r=>!r.ok).length,slow=res.filter(r=>r.ok&&r.dt>SLOW).length;
+  const avg=(res.reduce((s,r)=>s+r.dt,0)/res.length/1000).toFixed(1),auto=!err&&!slow;
+  if(auto&&!S.days.includes(dstr(new Date())))S.days.push(dstr(new Date()));
+  save();
+  const weak=[...new Set(res.filter(r=>!r.ok||r.dt>SLOW).map(r=>r.k))];
+  app.innerHTML=`<h1>${auto?'Автомат':err?'Есть над чем поработать':'Верно, но медленно'}</h1>
+  <p class="verdict">${auto?`Засчитано. Дней подряд: ${Math.min(streak(),GOAL)} из ${GOAL}.`:'Для зачёта нужен круг без ошибок и без пауз дольше 2 секунд.'}</p>
+  <div class="card stats"><div><b>${err}</b>ошибок</div><div><b>${slow}</b>медленных</div><div><b>${avg} с</b>в среднем</div></div>
+  ${weak.length?`<div class="card"><b>Повтори:</b> ${weak.map(lab).join('; ')}</div>`:''}
+  <button class="go" onclick="start('${mode}')">Ещё круг</button><button class="lnk" onclick="home()">← Меню</button>`;
+}
+
+let tstart,tfin;
+function table(){
+  tfin=false;tstart=null;
+  const sel=`<select onchange="tick()"><option value=""></option>${VALS.map(v=>`<option>${v}</option>`).join('')}</select>`;
+  app.innerHTML=`<div class="top"><button class="lnk" onclick="home()">← Меню</button><span>Таблица на время</span></div>
+  <div class="timer" id="tm">0.0 с</div>
+  <table><tr><th></th>${A.map(a=>`<th>${a}°</th>`).join('')}</tr>
+  ${F.map(f=>`<tr><th>${f}</th>${A.map(()=>`<td>${sel}</td>`).join('')}</tr>`).join('')}</table>
+  <div id="fb"></div><button class="go" onclick="chk()">Проверить</button>
+  <p class="sm" style="margin-top:12px">Время пойдёт с первого выбранного значения. Цель: 30 секунд.</p>`;
+}
+function tick(){if(tstart||tfin)return;tstart=performance.now();tm=setInterval(()=>{document.getElementById('tm').textContent=((performance.now()-tstart)/1000).toFixed(1)+' с'},100)}
+function chk(){
+  if(tfin)return;tick();
+  const sels=[...document.querySelectorAll('td select')];let bad=0;
+  sels.forEach((s,i)=>{const f=F[Math.floor(i/3)],ok=s.value===T[f][i%3];s.className=ok?'ok':'bad';if(!ok)bad++});
+  const fb=document.getElementById('fb');
+  if(bad){fb.innerHTML=`<div class="card"><b>Не совпало клеток: ${bad}.</b> Исправь красные и проверь ещё раз, время идёт.</div>`;return}
+  tfin=true;clearInterval(tm);const t=(performance.now()-tstart)/1000,ts=t.toFixed(1);
+  document.getElementById('tm').textContent=ts+' с';
+  if(!S.best||t<S.best)S.best=+ts;save();
+  fb.innerHTML=`<div class="card"><b>Готово за ${ts} с.</b> ${t<=30?'Это уровень автомата.':'Цель: 30 секунд. Попробуй ещё раз.'} Рекорд: ${S.best} с.</div><button class="go" onclick="table()">Ещё раз</button>`;
+}
+home();
+</script>
+</body>
+</html>
