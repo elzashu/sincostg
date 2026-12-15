@@ -75,7 +75,7 @@ let mode,n,res,cur,last,t0,done,tm,confirmReset=false;
 function home(){
   clearInterval(tm);const s=streak();
   const weak=Object.keys(S.q).filter(k=>wt(k)>1).sort((a,b)=>wt(b)-wt(a)).slice(0,3);
-  app.innerHTML=`<div class="hello"><span aria-hidden="true">🐱</span><div>Привет! Котики — самые быстрые и умные. Докажи это :)</div></div>
+  app.innerHTML=`<div class="hello"><span aria-hidden="true">🐱</span><div> Котики — самые быстрые и умные:)</div></div>
   <h1>sin, cos, tg, ctg для 30°, 45°, 60°</h1>
   <p>Цель: ${N} вопросов подряд без ошибок и без пауз дольше 2 секунд, три дня подряд.</p>
   <div class="card"><b>Дней подряд с автоматом: ${Math.min(s,GOAL)} из ${GOAL}</b>
